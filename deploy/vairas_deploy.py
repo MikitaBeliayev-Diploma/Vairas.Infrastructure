@@ -103,15 +103,17 @@ def materialize(generated):
 
 
 # ---------------------------------------------------------------- PostgreSQL (Azure Flexible Server)
-def pg_dsn(database, user, password):
-    return f"host={SETTINGS['postgres']['host']} port=5432 dbname={database} user={user} password={password} sslmode=require"
-
-
 def psql(database, user, password, script=None, query=None):
-    args = ['docker', 'run', '--rm', '-i', 'postgres:17', 'psql', pg_dsn(database, user, password), '-X', '-q', '-v', 'ON_ERROR_STOP=1']
-    if query is not None:
-        return run(args + ['-tA', '-c', query], capture_output=True, text=True).stdout.strip()
-    return run(args + ['-f', '-'], input=script, text=True, stdout=subprocess.DEVNULL)
+    # The password travels only through the environment, so it never appears in a command line, log or traceback.
+    dsn = f"host={SETTINGS['postgres']['host']} port=5432 dbname={database} user={user} sslmode=require"
+    args = ['docker', 'run', '--rm', '-i', '-e', 'PGPASSWORD', 'postgres:17', 'psql', dsn, '-X', '-q', '-v', 'ON_ERROR_STOP=1']
+    env = {**os.environ, 'PGPASSWORD': password}
+    try:
+        if query is not None:
+            return run(args + ['-tA', '-c', query], capture_output=True, text=True, env=env).stdout.strip()
+        return run(args + ['-f', '-'], input=script, text=True, stdout=subprocess.DEVNULL, env=env)
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(f'psql failed on {database} as {user} (exit {error.returncode}): {(error.stderr or "").strip()[-800:]}') from None
 
 
 def connection(database, role, generated):
@@ -158,7 +160,9 @@ def provision_databases(values, generated):
         mpw = generated['roles'][migration]
         if not marker.exists():
             prepare = SRC / f'Vairas.{repo}' / 'database/prepare-schema.sql'
-            psql(db, migration, mpw, script=prepare.read_text(encoding='utf-8-sig') if prepare.exists() else
+            # On Azure the public schema of a new database belongs to azure_pg_admin, so the server administrator
+            # (a member of it, holding SET on the migration role) transfers it, as the file header prescribes.
+            psql(db, admin, admin_password, script=prepare.read_text(encoding='utf-8-sig') if prepare.exists() else
                  f'ALTER SCHEMA public OWNER TO {migration}; REVOKE ALL ON SCHEMA public FROM PUBLIC;\n')
         if name == 'chat':
             container_command('chat', ['--initialize'], {'VAIRAS_CHAT_MIGRATION_CONNECTION': connection(db, migration, generated)})

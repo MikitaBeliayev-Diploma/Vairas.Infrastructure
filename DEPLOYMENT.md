@@ -105,10 +105,30 @@ az vm run-command invoke -g rg-vairas -n vm-vairas --command-id RunShellScript -
 az vm run-command invoke -g rg-vairas -n vm-vairas --command-id RunShellScript --scripts "python3 /opt/vairas/infrastructure/seed/seed.py"
 ```
 
-The seed registers the platform operator, administrator, teacher and two students (verification codes are read from
-the system mailbox), binds the operator, imports the **verified Lithuanian reference data** (`reference-data/`, with
-legal sources: SEAKI Art. 23, VMTA order 2B-84 as amended from 2026-11-01), creates the branch, vehicle, group,
-category B programme and lessons. Accounts are written to `/opt/vairas/state/demo-accounts.json` on the VM.
+The seed registers and binds the platform operator, imports the **verified Lithuanian reference data**
+(`reference-data/`, with legal sources: SEAKI Art. 23, VMTA order 2B-84 as amended from 2026-11-01) and fills the
+**20 schools** of `deploy/settings.json` (Vilnius plus 19 "Vairas demo – <city>" tenants). Each school gets an
+Administrator invited by the operator, two Teachers with the Assessor permission, four Students in two groups, a
+branch, two vehicles, the published category B programme, daily practical lessons for eight working days and group
+theory lessons — 141 accounts, about 800 lessons in total. Every account verifies its e-mail address with a real
+message (plus-addresses of the system mailbox, read over IMAP). The seed is resumable (`/opt/vairas/state/seed-state.json`).
+
+The demonstration accounts are kept in Key Vault, not on disk:
+
+```bash
+az keyvault secret show --vault-name kv-vairas -n demo-accounts --query value -o tsv
+```
+
+### Verified on the deployed environment (2026-12-04)
+
+| Check | Result |
+|---|---|
+| Public HTTPS, Let's Encrypt certificate, HTTP → HTTPS redirect | OK |
+| All 11 services `/health/ready` in `Production` | Healthy |
+| AI assistant answers a student's question with MCP tool data (Azure OpenAI, managed identity) | OK |
+| Document upload → ClamAV scan → Blob Storage (managed identity, VNet-restricted) | `Clean`, stored |
+| Integration events over Service Bus (lesson → notifications) | OK |
+| Traces, metrics and logs in Application Insights (via OpenTelemetry Collector) | Received from all services |
 
 ## 6. Removing every resource after the review
 

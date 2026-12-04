@@ -256,7 +256,7 @@ resource openAi 'Microsoft.CognitiveServices/accounts@2024-10-01' = {
 resource model 'Microsoft.CognitiveServices/accounts/deployments@2024-10-01' = {
   parent: openAi
   name: 'gpt-4.1-mini'
-  sku: { name: 'GlobalStandard', capacity: 50 }
+  sku: { name: 'GlobalStandard', capacity: 200 } // raised from 50 on 2026-12-04: 10 parallel assistant users were throttled (429)
   properties: { model: { format: 'OpenAI', name: 'gpt-4.1-mini', version: '2025-04-14' } }
 }
 

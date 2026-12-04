@@ -177,10 +177,10 @@ def main():
         starts, ends = local_slot(days, hour)
         step(f'practical{index}', lambda: api('POST', '/api/v1/practical-lessons', {'schoolId': SCHOOL, 'branchId': branch, 'teacherId': teacher_id, 'enrollmentId': enrollment,
                                                                                    'studentId': student_id, 'vehicleId': vehicle, 'category': 'B', 'startsAt': starts, 'endsAt': ends},
-                                              admin, 201, key=f'practical{index}'))
+                                              admin, 201, key=f'practical{index}-{starts}'))
     starts, ends = local_slot(5, 17)
     step('theory0', lambda: api('POST', '/api/v1/theory-lessons', {'schoolId': SCHOOL, 'branchId': branch, 'teacherId': teacher_id, 'category': 'B', 'groupId': group,
-                                                                  'startsAt': starts, 'endsAt': ends}, admin, 201, key='theory0'))
+                                                                  'startsAt': starts, 'endsAt': ends}, admin, 201, key='theory0-' + starts))
 
     # 7. Notification templates managed by the Administrator.
     for kind, subject, body in [('LessonScheduled', 'Naujas užsiėmimas', 'Jums suplanuotas vairavimo užsiėmimas.'),

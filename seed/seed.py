@@ -118,14 +118,14 @@ def main():
     # 2. First Administrator, invited by the operator (configured-operator basis, no SQL).
     admin, admin_me = account('administrator', smtp_password)
     invitation = step('adminInvitation', lambda: api('POST', f'/api/v1/schools/{SCHOOL}/invitations',
-                                                     {'targetUserId': admin_me['userId'], 'role': 'Administrator'}, operator, 201))['resource']['invitationId']
+                                                     {'targetUserId': admin_me['userId'], 'role': 'Administrator'}, operator, 201, key='administrator-invitation'))['resource']['invitationId']
     step('adminRole', lambda: api('POST', '/api/v1/users/me/administrator-profile', {'schoolId': SCHOOL, 'invitationId': invitation}, admin, 201) or True)
     step('adminMembership', lambda: api('POST', f'/api/v1/schools/{SCHOOL}/invitations/{invitation}/accept', {'expectedRevision': 1}, admin) or True)
     admin = relogin('administrator')
 
     # 3. Teacher and two students.
     teacher, teacher_me = account('teacher', smtp_password)
-    t_inv = step('teacherInvitation', lambda: api('POST', f'/api/v1/schools/{SCHOOL}/invitations', {'targetUserId': teacher_me['userId'], 'role': 'Teacher'}, admin, 201))['resource']['invitationId']
+    t_inv = step('teacherInvitation', lambda: api('POST', f'/api/v1/schools/{SCHOOL}/invitations', {'targetUserId': teacher_me['userId'], 'role': 'Teacher'}, admin, 201, key='teacher-invitation'))['resource']['invitationId']
     step('teacherRole', lambda: api('POST', '/api/v1/users/me/teacher-profile', {'schoolId': SCHOOL, 'invitationId': t_inv}, teacher, 201) or True)
     step('teacherMembership', lambda: api('POST', f'/api/v1/schools/{SCHOOL}/invitations/{t_inv}/accept', {'expectedRevision': 1}, teacher) or True)
     teacher_id = step('teacherId', lambda: api('GET', '/api/v1/users/me', token=relogin('teacher'))['teacherId'])

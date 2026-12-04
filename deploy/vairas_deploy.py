@@ -389,6 +389,8 @@ def up():
     sources(); materialize(generated); compose_file(values)
     compose('pull', '--quiet')
     render(values, generated, operator_state())
+    # One-off provisioning containers join the shared network namespace, so its owner must be running first.
+    compose('up', '-d', '--remove-orphans', 'mesh', 'clamav', 'otel-collector')
     provision_databases(values, generated)
     container_command('document-management', ['--provision-storage'], {})
     compose('run', '--rm', '--no-deps', '--user', '0', '--entrypoint', 'sh', 'authentication', '-c', 'chown 1654:1654 /keys', stdout=subprocess.DEVNULL)

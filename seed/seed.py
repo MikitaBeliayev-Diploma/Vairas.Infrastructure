@@ -151,7 +151,8 @@ def main():
     group = step('group', lambda: api('POST', f'/api/v1/schools/{SCHOOL}/groups', {'name': 'B kategorija, 2026 gruodis', 'branchId': branch, 'categoryCode': 'B'}, admin, 201))['resource']['groupId']
     step('groupTeacher', lambda: api('POST', f'/api/v1/schools/{SCHOOL}/groups/{group}/teacher-assignments', {'teacherId': teacher_id, 'expectedRevision': 1}, admin) or True)
     membership = next(m['membershipId'] for m in api('GET', f'/api/v1/schools/{SCHOOL}/memberships', token=admin) if m['userId'] == teacher_me['userId'] and m['role'] == 'Teacher')
-    step('assessor', lambda: api('POST', f'/api/v1/schools/{SCHOOL}/memberships/{membership}/permissions', {'permission': 'Assessor'}, admin) or True)
+    # Only the platform operator grants the Assessor permission (SchoolManagement GrantPermission rule).
+    step('assessor', lambda: api('POST', f'/api/v1/schools/{SCHOOL}/memberships/{membership}/permissions', {'permission': 'Assessor'}, relogin('operator')) or True)
 
     # 5. Category B programme from the verified Lithuanian sources (VMTA p. 9, Annex 1), published and pinned.
     definition = json.loads((REFERENCE / 'training-programme-lt-b.json').read_text(encoding='utf-8'))

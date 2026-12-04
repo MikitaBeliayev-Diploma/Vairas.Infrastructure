@@ -134,9 +134,10 @@ def roles_of(repo, name, prefix):
 def ef_script(repo, name):
     out = STATE / 'ef'; out.mkdir(exist_ok=True)
     project = f'Vairas.{repo}.Persistance'
-    run(['docker', 'run', '--rm', '-v', f'{SRC / ("Vairas." + repo)}:/src', '-v', f'{out}:/out', '-w', '/src', '-e', 'DOTNET_CLI_TELEMETRY_OPTOUT=1',
-         'mcr.microsoft.com/dotnet/sdk:10.0', 'sh', '-ec',
-         f'dotnet tool restore >/dev/null && dotnet ef migrations script --idempotent --project {project} --startup-project {project} --output /out/{name}.sql >/dev/null'])
+    run(['docker', 'run', '--rm', '-v', f'{SRC / ("Vairas." + repo)}:/src', '-v', f'{out}:/out', '-v', 'vairas-nuget:/root/.nuget/packages', '-w', '/src',
+         '-e', 'DOTNET_CLI_TELEMETRY_OPTOUT=1', '-e', 'DOTNET_NOLOGO=1', 'mcr.microsoft.com/dotnet/sdk:10.0', 'sh', '-ec',
+         f'dotnet tool restore >/dev/null && dotnet restore {project} >/dev/null && '
+         f'dotnet ef migrations script --idempotent --project {project} --startup-project {project} --output /out/{name}.sql >/dev/null'])
     return (out / f'{name}.sql').read_text(encoding='utf-8-sig')
 
 

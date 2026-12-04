@@ -1,0 +1,39 @@
+{
+  "domain": "vairas-diploma.austriaeast.cloudapp.azure.com",
+  "acmeEmail": "vairas.noreply@gmail.com",
+  "keyVault": "kv-vairas",
+  "registry": "ghcr.io/mikitabeliayev-diploma",
+  "imageTag": "latest",
+  "githubOrg": "MikitaBeliayev-Diploma",
+  "postgres": {
+    "host": "psql-vairas-pl.postgres.database.azure.com",
+    "adminUser": "vairasadmin",
+    "maxPoolSize": 3
+  },
+  "blobServiceUri": "https://stvairas2026.blob.core.windows.net/",
+  "model": {
+    "endpoint": "https://oai-vairas.openai.azure.com/",
+    "deployment": "gpt-4.1-mini",
+    "name": "gpt-4.1-mini",
+    "version": "2025-04-14",
+    "region": "polandcentral",
+    "deploymentId": "9b0f5a52-3c1e-4d6b-9e57-0d2f1c3a7b41"
+  },
+  "smtp": {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "security": "StartTls",
+    "user": "vairas.noreply@gmail.com"
+  },
+  "school": {
+    "id": "1e885ca2-bd82-4bee-9323-90a62ead7d6e",
+    "name": "Vairas Demo Driving School"
+  },
+  "secrets": {
+    "postgresAdminPassword": "postgres-admin-password",
+    "serviceBusConnectionString": "servicebus-connection-string",
+    "appInsightsConnectionString": "appinsights-connection-string",
+    "smtpPassword": "smtp-password",
+    "generated": "vairas-generated-credentials"
+  }
+}

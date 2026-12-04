@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pfx
+*.key
+*.pem
+.env
+secrets*.json
+infra/*.json
+!infra/main.parameters.json

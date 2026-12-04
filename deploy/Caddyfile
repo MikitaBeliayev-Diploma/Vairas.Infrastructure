@@ -1,0 +1,30 @@
+{
+	email {$ACME_EMAIL}
+}
+
+# Public entry point. Caddy obtains and renews the Let's Encrypt certificate for the VM's Azure DNS name.
+# Port 80 only answers the ACME HTTP-01 challenge and redirects to HTTPS.
+{$VAIRAS_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# API traffic goes straight to the Gateway over the internal TLS of the service mesh.
+	handle /api/* {
+		reverse_proxy https://localhost:7000 {
+			transport http {
+				tls_server_name localhost
+				tls_trust_pool file /local/localhost.crt
+			}
+			flush_interval -1
+		}
+	}
+
+	# Everything else is the Angular application served by the Frontend container (nginx).
+	handle {
+		reverse_proxy localhost:8080
+	}
+}

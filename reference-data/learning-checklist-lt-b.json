@@ -1,0 +1,19 @@
+{
+  "Policies": [
+    {
+      "VersionId": "c327fc45-de95-43e2-92d2-c8da60e5ba55",
+      "SchoolId": "${SCHOOL_ID}",
+      "Category": "B",
+      "Pathway": "standard",
+      "SourceUri": "https://www.e-tar.lt/portal/lt/legalAct/576dd9c0d06811e3a8ded1a0f5aff0a9/asr",
+      "Edition": "Vairuotojų mokymo tvarkos aprašas, konsoliduota redakcija nuo 2026-11-01 (p. 9.1-9.2, 1 priedas)",
+      "VerifiedBy": "${OPERATOR_USER_ID}",
+      "VerifiedAt": "2026-12-04T00:00:00Z",
+      "EffectiveFrom": "2026-11-01",
+      "EffectiveTo": "2099-12-31",
+      "Synthetic": false,
+      "PracticalFields": ["Identity", "ActualInterval", "TeachingMinutes", "Distance", "Topics"],
+      "JournalChecks": ["Programme", "Sources", "ConfirmedPracticalRecords", "ConfirmedTheoryAttendance", "NoPendingReviews", "TrainingMinutes", "RequiredAssessments"]
+    }
+  ]
+}

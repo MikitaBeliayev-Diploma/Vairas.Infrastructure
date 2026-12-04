@@ -1,0 +1,91 @@
+{
+  "catalogueId": "lt-vmta-2026-11-01",
+  "synthetic": false,
+  "description": "Mandatory scheduling rules for Lithuania from the consolidated texts in force on 2026-12-04. Daily limits in VMTA p. 12(2) are read as training hours of 45 minutes (3 x 45 and 4 x 45); this is the stricter reading of 'valandos'.",
+  "jurisdiction": "LT",
+  "verification": {
+    "decision": "Verified",
+    "decidedByUserId": "${OPERATOR_USER_ID}",
+    "decidedAt": "2026-12-04T00:00:00Z",
+    "note": "Values compared with the consolidated texts on e-tar.lt by the platform operator."
+  },
+  "rules": [
+    {
+      "ruleId": "fc1ef7d2-beec-4595-8b83-db3118a71c44",
+      "revision": 1,
+      "ruleCode": "LEGAL_TRAINING_HOUR_MINUTES",
+      "categoryCode": null,
+      "numericLimit": 45,
+      "unit": "Minutes",
+      "effectiveFrom": "2026-11-01T00:00:00Z",
+      "effectiveTo": null,
+      "sourceReference": "Vairuotojų mokymo tvarkos aprašas (įsak. Nr. 2B-84, 2014-04-30; red. 2BE-100, TAR 2026-11438), p. 12(2): mokymo valanda - 45 minutės. https://www.e-tar.lt/portal/lt/legalAct/576dd9c0d06811e3a8ded1a0f5aff0a9/asr"
+    },
+    {
+      "ruleId": "2f6b98bc-7713-4b42-a91e-25b0c836a7af",
+      "revision": 1,
+      "ruleCode": "LEGAL_MAX_PRACTICAL_MINUTES_PER_DAY",
+      "categoryCode": null,
+      "numericLimit": 135,
+      "unit": "Minutes",
+      "effectiveFrom": "2026-11-01T00:00:00Z",
+      "effectiveTo": null,
+      "sourceReference": "Vairuotojų mokymo tvarkos aprašas, p. 12(2): praktinio vairavimo įgūdžių mokinį per dieną - ne daugiau kaip tris valandas (3 x 45 min). https://www.e-tar.lt/portal/lt/legalAct/576dd9c0d06811e3a8ded1a0f5aff0a9/asr"
+    },
+    {
+      "ruleId": "f831bd36-465c-4bae-b8a5-09e44fd850e1",
+      "revision": 1,
+      "ruleCode": "LEGAL_MAX_THEORY_MINUTES_PER_DAY",
+      "categoryCode": null,
+      "numericLimit": 180,
+      "unit": "Minutes",
+      "effectiveFrom": "2026-11-01T00:00:00Z",
+      "effectiveTo": null,
+      "sourceReference": "Vairuotojų mokymo tvarkos aprašas, p. 12(2): teorijos žinių grupę arba mokinį per dieną - ne daugiau kaip keturias valandas (4 x 45 min). https://www.e-tar.lt/portal/lt/legalAct/576dd9c0d06811e3a8ded1a0f5aff0a9/asr"
+    },
+    {
+      "ruleId": "903b396c-fdab-44b1-a8cc-df667c6000c9",
+      "revision": 1,
+      "ruleCode": "LEGAL_MINIMUM_BREAK_MINUTES",
+      "categoryCode": null,
+      "numericLimit": 15,
+      "unit": "Minutes",
+      "effectiveFrom": "2026-11-01T00:00:00Z",
+      "effectiveTo": null,
+      "sourceReference": "Vairuotojų mokymo tvarkos aprašas, p. 12(2): ne rečiau kaip po dviejų mokymo valandų - ne trumpesnė kaip 15 minučių pertrauka. https://www.e-tar.lt/portal/lt/legalAct/576dd9c0d06811e3a8ded1a0f5aff0a9/asr"
+    },
+    {
+      "ruleId": "64816698-250f-47c2-9c2c-0b938d49dd15",
+      "revision": 1,
+      "ruleCode": "LEGAL_PRACTICAL_INDIVIDUAL",
+      "categoryCode": null,
+      "numericLimit": null,
+      "unit": null,
+      "effectiveFrom": "2026-11-01T00:00:00Z",
+      "effectiveTo": null,
+      "sourceReference": "Vairuotojų mokymo tvarkos aprašas, p. 12(1): praktinio vairavimo įgūdžių mokymas - individualiai kontaktiniu būdu; Saugaus eismo automobilių keliais įstatymas, 21 str. https://www.e-tar.lt/portal/lt/legalAct/576dd9c0d06811e3a8ded1a0f5aff0a9/asr"
+    },
+    {
+      "ruleId": "799c5854-d9bb-4042-8286-961008a4619e",
+      "revision": 1,
+      "ruleCode": "LEGAL_INSTRUCTOR_ELIGIBILITY",
+      "categoryCode": null,
+      "numericLimit": null,
+      "unit": null,
+      "effectiveFrom": "2026-11-01T00:00:00Z",
+      "effectiveTo": null,
+      "sourceReference": "Reikalavimų vairavimo mokykloms aprašas (LTSA įsak. Nr. 2BE-307, 2021-11-15; red. 2BE-98, TAR 2026-11436), p. 22.1-22.5: vairavimo instruktoriaus reikalavimai. https://www.e-tar.lt/portal/lt/legalAct/639d3b00461c11ec992fe4cdfceb5666/asr"
+    },
+    {
+      "ruleId": "8008b01d-6d91-45dd-aaec-24fe185ed4d4",
+      "revision": 1,
+      "ruleCode": "LEGAL_CATEGORY_ELIGIBILITY",
+      "categoryCode": null,
+      "numericLimit": null,
+      "unit": null,
+      "effectiveFrom": "2026-11-01T00:00:00Z",
+      "effectiveTo": null,
+      "sourceReference": "Saugaus eismo automobilių keliais įstatymas Nr. VIII-2043, 23 str. 1-3 d. (kategorijos ir minimalus amžius), 21 str. 5 d. https://www.e-tar.lt/portal/lt/legalAct/TAR.5DC1759E42CB/asr"
+    }
+  ]
+}

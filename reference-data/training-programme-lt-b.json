@@ -1,0 +1,172 @@
+{
+  "name": "Category B driver training (Lithuania)",
+  "categoryCode": "B",
+  "version": {
+    "pathwayCode": "standard",
+    "requiredTheoryMinutes": 1800,
+    "requiredPracticalMinutes": 1350,
+    "theoryMinutesPerUnit": 45,
+    "practicalMinutesPerUnit": 45,
+    "effectiveFrom": "2026-11-01",
+    "effectiveTo": null,
+    "checklistVersionId": "c327fc45-de95-43e2-92d2-c8da60e5ba55",
+    "topics": [
+      {
+        "topicId": "86dd017e-4655-4a6f-bf1b-3562c545bd13",
+        "key": "preparation",
+        "name": "Preparation: vehicle checks, seat, mirrors, belts (Annex 1, 6.1)"
+      },
+      {
+        "topicId": "f872c19a-8f48-4d62-bf9a-c69ca1e53bbd",
+        "key": "ground-reversing",
+        "name": "Training ground: reversing in lane, turning round using reverse (6.2)"
+      },
+      {
+        "topicId": "76d30c57-827c-43e0-8f82-3b1766f68a42",
+        "key": "ground-manoeuvres",
+        "name": "Training ground: slalom, 90-degree turns, parking types, hill start, stop line (6.2)"
+      },
+      {
+        "topicId": "c6ac667b-e850-4d11-8323-269d7dfb99b6",
+        "key": "moving-off",
+        "name": "Real traffic: moving off, turning into roads, straight and winding roads (9.1-9.3)"
+      },
+      {
+        "topicId": "d6a5bb70-8d24-44c4-8983-ce16c34e26ae",
+        "key": "junctions",
+        "name": "Real traffic: regulated, unregulated junctions and roundabouts, U-turns (9.4)"
+      },
+      {
+        "topicId": "28c70025-a5bb-4938-b83c-89c751c935e9",
+        "key": "lanes-overtaking",
+        "name": "Real traffic: lane changes, acceleration lanes, overtaking and passing (9.5-9.7)"
+      },
+      {
+        "topicId": "607b0127-ccba-4213-a3d2-b1ab623fd6f7",
+        "key": "special-places",
+        "name": "Real traffic: level crossings, stops, pedestrian crossings, hills (9.8)"
+      },
+      {
+        "topicId": "f15ba26f-f6ab-4af4-982a-67efaec6a4ae",
+        "key": "stopping-parking",
+        "name": "Real traffic: stopping, parking and leaving the vehicle (9.9)"
+      },
+      {
+        "topicId": "e1728b2d-655b-469a-815e-1988e2efe692",
+        "key": "eco-driving",
+        "name": "Eco-driving with manual gear changes (Annex 1, p. 8)"
+      },
+      {
+        "topicId": "15019b1d-259a-43e5-a166-0a9b347e73bf",
+        "key": "night-visibility",
+        "name": "Driving in the dark and in poor visibility (Annex 1, p. 10)"
+      }
+    ],
+    "assessments": [
+      {
+        "definitionId": "355cf1ba-01d1-4e28-a5d0-48c463e3f53c",
+        "definitionVersionId": "24d5eb93-ef1c-48fd-8b94-fc91f3519ca3",
+        "code": "theory-final",
+        "name": "Final theory test",
+        "trainingKind": "Theory",
+        "stage": "Final",
+        "minimumMark": 0,
+        "maximumMark": 30,
+        "passingMark": 27,
+        "requiredForCompletion": true,
+        "topicIds": [
+          "86dd017e-4655-4a6f-bf1b-3562c545bd13"
+        ],
+        "requirements": [
+          {
+            "requirementId": "a792b8c0-8b72-4480-891f-cbf1c7d65546",
+            "code": "theory-hours",
+            "kind": "MinimumTheoryMinutes",
+            "minimumMinutes": 1800
+          }
+        ]
+      },
+      {
+        "definitionId": "55d55218-2425-4153-b00a-0b1f05b2be5a",
+        "definitionVersionId": "b8e50ed0-2e34-4ccb-b7fc-e652e22e467b",
+        "code": "practical-final",
+        "name": "Final practical test (at least 45 min, VMTA p. 14.8)",
+        "trainingKind": "Practical",
+        "stage": "Final",
+        "minimumMark": 0,
+        "maximumMark": 10,
+        "passingMark": 7,
+        "requiredForCompletion": true,
+        "topicIds": [
+          "86dd017e-4655-4a6f-bf1b-3562c545bd13",
+          "f872c19a-8f48-4d62-bf9a-c69ca1e53bbd",
+          "76d30c57-827c-43e0-8f82-3b1766f68a42",
+          "c6ac667b-e850-4d11-8323-269d7dfb99b6",
+          "d6a5bb70-8d24-44c4-8983-ce16c34e26ae",
+          "28c70025-a5bb-4938-b83c-89c751c935e9",
+          "607b0127-ccba-4213-a3d2-b1ab623fd6f7",
+          "f15ba26f-f6ab-4af4-982a-67efaec6a4ae",
+          "e1728b2d-655b-469a-815e-1988e2efe692",
+          "15019b1d-259a-43e5-a166-0a9b347e73bf"
+        ],
+        "requirements": [
+          {
+            "requirementId": "cbd89aee-0ed0-47e1-9fc6-f6f7ae795b65",
+            "code": "practical-hours",
+            "kind": "MinimumPracticalMinutes",
+            "minimumMinutes": 1350
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "sourceId": "f4176a0f-169a-4d40-87ef-7643fb0ba448",
+        "ruleCode": "LT-VMTA-9.1",
+        "sourceUri": "https://www.e-tar.lt/portal/lt/legalAct/576dd9c0d06811e3a8ded1a0f5aff0a9/asr",
+        "edition": "2026-11-01",
+        "applicability": "Category B theory: at least 40 training hours including the final test",
+        "effectiveFrom": "2026-11-01",
+        "effectiveTo": null,
+        "unitDescription": "training hour = 45 minutes (p. 12(2))",
+        "verified": true
+      },
+      {
+        "sourceId": "654ddf2c-575f-418a-b8f0-b481c763f304",
+        "ruleCode": "LT-VMTA-9.2",
+        "sourceUri": "https://www.e-tar.lt/portal/lt/legalAct/576dd9c0d06811e3a8ded1a0f5aff0a9/asr",
+        "edition": "2026-11-01",
+        "applicability": "Category B practical driving: at least 30 training hours per student including the final test",
+        "effectiveFrom": "2026-11-01",
+        "effectiveTo": null,
+        "unitDescription": "training hour = 45 minutes (p. 12(2))",
+        "verified": true
+      },
+      {
+        "sourceId": "e904dc2e-8a43-475a-aa44-06735918d027",
+        "ruleCode": "LT-VMTA-ANNEX1",
+        "sourceUri": "https://www.e-tar.lt/portal/lt/legalAct/576dd9c0d06811e3a8ded1a0f5aff0a9/asr",
+        "edition": "2026-11-01",
+        "applicability": "Category B practical training content",
+        "effectiveFrom": "2026-11-01",
+        "effectiveTo": null,
+        "unitDescription": "topics",
+        "verified": true
+      }
+    ],
+    "planningPolicies": [
+      {
+        "kind": "Theory",
+        "lessonMinutes": 45,
+        "allowShortFinalLesson": true,
+        "minimumFinalLessonMinutes": 15
+      },
+      {
+        "kind": "Practical",
+        "lessonMinutes": 45,
+        "allowShortFinalLesson": true,
+        "minimumFinalLessonMinutes": 15
+      }
+    ]
+  }
+}

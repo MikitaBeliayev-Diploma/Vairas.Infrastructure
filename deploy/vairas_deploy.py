@@ -12,7 +12,7 @@ Commands:
   status             show container state and readiness
 """
 from pathlib import Path
-import base64, json, os, re, shutil, subprocess, sys, time, urllib.parse, urllib.request, ssl
+import base64, json, os, re, shutil, subprocess, sys, time, urllib.parse, urllib.request, uuid
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -189,11 +189,12 @@ def provision_databases(values, generated):
         if name == 'school-management' and psql(db, migration, mpw, query="SELECT count(*) FROM pg_policies WHERE policyname='learning_delivery'") == '0':
             psql(db, migration, mpw, script=(base / 'database/learning-delivery.sql').read_text(encoding='utf-8-sig'))
         if name == 'school-management':
-            school = SETTINGS['school']
-            if psql(db, migration, mpw, query=f"SELECT count(*) FROM school WHERE school_id='{school['id']}'") == '0':
+            existing = set(psql(db, migration, mpw, query='SELECT school_id FROM school').split())
+            for school in SETTINGS['schools']:
+                if school['id'] in existing: continue
                 psql(db, migration, mpw, script=f"\\set school_id '{school['id']}'\n\\set school_name '{school['name']}'\n" +
                      (base / 'database/provision-school.sql').read_text(encoding='utf-8-sig'))
-                log('school tenant provisioned')
+                log('school tenant provisioned: ' + school['name'])
         if name == 'chat':
             model = SETTINGS['model']
             container_command('chat', ['--initialize', '--register-model'], {
@@ -201,6 +202,24 @@ def provision_databases(values, generated):
                 'Model__Deployment': model['deployment'], 'Model__Region': model['region'], 'Model__Name': model['name'], 'Model__Version': model['version']})
             psql(db, migration, mpw, script=f"UPDATE ai_model_deployment SET enabled=true WHERE id='{model['deploymentId']}';\n")
         log(f'database {db} ready')
+
+
+# ---------------------------------------------------------------- per-school reference data
+def school_uuid(school_id, value):
+    """Stable per-school copy of an identifier from the reference files; the first school keeps the published values."""
+    return value if school_id == SETTINGS['schools'][0]['id'] else str(uuid.uuid5(uuid.UUID(school_id), value))
+
+
+def checklist_policies(operator_user_id):
+    """The verified journal checklist (VMTA) for every provisioned school, each with its own version identifier."""
+    template = json.loads((REPO / 'reference-data/learning-checklist-lt-b.json').read_text(encoding='utf-8'))['Policies']
+    result = []
+    for school in SETTINGS['schools']:
+        for policy in template:
+            policy = json.loads(json.dumps(policy).replace('${SCHOOL_ID}', school['id']).replace('${OPERATOR_USER_ID}', operator_user_id))
+            policy['VersionId'] = school_uuid(school['id'], policy['VersionId'])
+            result.append(policy)
+    return result
 
 
 # ---------------------------------------------------------------- configuration (appsettings.Production.json)
@@ -270,9 +289,7 @@ def render(values, generated, operator):
             cfg['ServiceBus'].update(Enabled=True, ConnectionString=bus)
             cfg['Reconciliation']['Enabled'] = True
             if operator:
-                policies = json.loads((REPO / 'reference-data/learning-checklist-lt-b.json').read_text(encoding='utf-8'))['Policies']
-                cfg['Checklist'] = {'SyntheticMode': False, 'Policies': [json.loads(json.dumps(p).replace('${SCHOOL_ID}', SETTINGS['school']['id'])
-                                                                                       .replace('${OPERATOR_USER_ID}', operator['userId'])) for p in policies]}
+                cfg['Checklist'] = {'SyntheticMode': False, 'Policies': checklist_policies(operator['userId'])}
         if name == 'notifications':
             # External e-mail delivery (Gmail API) is switched off; in-app notifications stay available.
             cfg['ServiceBus'].update(Enabled=True, ConnectionString=bus)

@@ -25,15 +25,133 @@
     "security": "StartTls",
     "user": "vairas.noreply@gmail.com"
   },
-  "school": {
-    "id": "1e885ca2-bd82-4bee-9323-90a62ead7d6e",
-    "name": "Vairas Demo Driving School"
-  },
   "secrets": {
     "postgresAdminPassword": "postgres-admin-password",
     "serviceBusConnectionString": "servicebus-connection-string",
     "appInsightsConnectionString": "appinsights-connection-string",
     "smtpPassword": "smtp-password",
     "generated": "vairas-generated-credentials"
-  }
+  },
+  "schools": [
+    {
+      "id": "1e885ca2-bd82-4bee-9323-90a62ead7d6e",
+      "name": "Vairas Demo Driving School",
+      "city": "Vilnius",
+      "branch": "Vilnius, Konstitucijos pr. 7"
+    },
+    {
+      "id": "53689c81-b6bf-562f-b013-0f9663748533",
+      "name": "Vairas demo – Kaunas",
+      "city": "Kaunas",
+      "branch": "Kaunas, Laisvės al. 50"
+    },
+    {
+      "id": "72637386-447f-597c-89df-47bbab4e026d",
+      "name": "Vairas demo – Klaipėda",
+      "city": "Klaipėda",
+      "branch": "Klaipėda, Taikos pr. 61"
+    },
+    {
+      "id": "b3678758-092e-5501-99f4-6dda62917155",
+      "name": "Vairas demo – Šiauliai",
+      "city": "Šiauliai",
+      "branch": "Šiauliai, Tilžės g. 120"
+    },
+    {
+      "id": "167759e8-b00e-5acf-a488-3b24709f7d45",
+      "name": "Vairas demo – Panevėžys",
+      "city": "Panevėžys",
+      "branch": "Panevėžys, Respublikos g. 34"
+    },
+    {
+      "id": "b0868a0f-af9e-5e94-b069-d321f384314b",
+      "name": "Vairas demo – Alytus",
+      "city": "Alytus",
+      "branch": "Alytus, Naujoji g. 25"
+    },
+    {
+      "id": "315c825f-6e74-5d02-8270-2855ed4ce0e9",
+      "name": "Vairas demo – Marijampolė",
+      "city": "Marijampolė",
+      "branch": "Marijampolė, Kauno g. 12"
+    },
+    {
+      "id": "12ffce16-01ef-5dd7-8ee4-ce6578e566b8",
+      "name": "Vairas demo – Mažeikiai",
+      "city": "Mažeikiai",
+      "branch": "Mažeikiai, Ventos g. 8"
+    },
+    {
+      "id": "b8c29cf5-ce57-5b5b-afc0-83faa7415529",
+      "name": "Vairas demo – Jonava",
+      "city": "Jonava",
+      "branch": "Jonava, Chemikų g. 30"
+    },
+    {
+      "id": "6247d48c-af70-5ba6-9996-494b1daa4594",
+      "name": "Vairas demo – Utena",
+      "city": "Utena",
+      "branch": "Utena, Utenio a. 5"
+    },
+    {
+      "id": "10f99db4-b9bf-5690-b5db-e7e653b7db90",
+      "name": "Vairas demo – Kėdainiai",
+      "city": "Kėdainiai",
+      "branch": "Kėdainiai, Didžioji g. 40"
+    },
+    {
+      "id": "fa396207-abdf-5596-8130-130653d8c5c9",
+      "name": "Vairas demo – Telšiai",
+      "city": "Telšiai",
+      "branch": "Telšiai, Respublikos g. 15"
+    },
+    {
+      "id": "879a9dbc-1bed-556b-971e-0f6f2143d56b",
+      "name": "Vairas demo – Tauragė",
+      "city": "Tauragė",
+      "branch": "Tauragė, Vytauto g. 22"
+    },
+    {
+      "id": "58aa76fb-e4b1-5589-a573-cac0e2f13000",
+      "name": "Vairas demo – Ukmergė",
+      "city": "Ukmergė",
+      "branch": "Ukmergė, Kęstučio a. 3"
+    },
+    {
+      "id": "ff35af26-d7c9-5922-9cce-80b9bdd92ae2",
+      "name": "Vairas demo – Visaginas",
+      "city": "Visaginas",
+      "branch": "Visaginas, Taikos pr. 18"
+    },
+    {
+      "id": "08674fb8-ac64-5249-867f-bc71d4d4f02d",
+      "name": "Vairas demo – Palanga",
+      "city": "Palanga",
+      "branch": "Palanga, Vytauto g. 70"
+    },
+    {
+      "id": "b89055fd-9ff7-54e9-9a04-23f6ee9f31af",
+      "name": "Vairas demo – Plungė",
+      "city": "Plungė",
+      "branch": "Plungė, Vytauto g. 9"
+    },
+    {
+      "id": "4c82bf37-6b36-5d50-be0d-077c685bdbed",
+      "name": "Vairas demo – Kretinga",
+      "city": "Kretinga",
+      "branch": "Kretinga, Vilniaus g. 14"
+    },
+    {
+      "id": "2b419d98-ce7e-5db5-8f51-a00e62a5a1e9",
+      "name": "Vairas demo – Šilutė",
+      "city": "Šilutė",
+      "branch": "Šilutė, Lietuvininkų g. 21"
+    },
+    {
+      "id": "940b29b6-1d65-50bd-b7cd-4013fd183deb",
+      "name": "Vairas demo – Druskininkai",
+      "city": "Druskininkai",
+      "branch": "Druskininkai, M. K. Čiurlionio g. 45"
+    }
+  ]
 }

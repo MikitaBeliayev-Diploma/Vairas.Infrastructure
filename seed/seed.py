@@ -100,8 +100,11 @@ def relogin(name):
 
 
 def local_slot(days, hour, minute=0, minutes=45):
-    day = datetime.now(VILNIUS).date() + timedelta(days=days)
-    while day.weekday() >= 5: day += timedelta(days=1)
+    # The n-th working day from today (Vilnius), so distinct n never collapse onto the same Monday.
+    day = datetime.now(VILNIUS).date()
+    while days > 0:
+        day += timedelta(days=1)
+        if day.weekday() < 5: days -= 1
     start = datetime(day.year, day.month, day.day, hour, minute, tzinfo=VILNIUS).astimezone(timezone.utc)
     return start.isoformat(), (start + timedelta(minutes=minutes)).isoformat()
 

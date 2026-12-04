@@ -361,7 +361,6 @@ def container_command(name, args, env):
 
 
 def wait_ready(seconds=240):
-    context = ssl.create_default_context(cafile=str(STATE / 'tls/localhost.crt'))
     pending = {s[1]: s[2] for s in SERVICES}
     deadline = time.monotonic() + seconds
     while pending and time.monotonic() < deadline:
@@ -369,7 +368,7 @@ def wait_ready(seconds=240):
             try:
                 # Readiness is probed from inside the mesh namespace: API ports are not published on the VM.
                 out = run(['docker', 'compose', '-f', STATE / 'compose.json', 'exec', '-T', 'caddy', 'wget', '-q', '-O', '-', '--no-check-certificate',
-                           f'https://localhost:{port}/health/ready'], capture_output=True, text=True, check=False)
+                           '--header', 'Host: localhost', f'https://127.0.0.1:{port}/health/ready'], capture_output=True, text=True, check=False)
                 if out.returncode == 0: del pending[name]
             except Exception:
                 pass

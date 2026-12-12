@@ -133,7 +133,8 @@ def roles_of(repo, name, prefix):
 
 def ef_script(repo, name):
     out = STATE / 'ef'; out.mkdir(exist_ok=True)
-    project = f'Vairas.{repo}.Persistance'
+    # Services are being renamed from the misspelled '.Persistance' project to '.Persistence'; accept both.
+    project = next(n for n in (f'Vairas.{repo}.Persistence', f'Vairas.{repo}.Persistance') if (SRC / f'Vairas.{repo}' / n).is_dir())
     run(['docker', 'run', '--rm', '-v', f'{SRC / ("Vairas." + repo)}:/src', '-v', f'{out}:/out', '-v', 'vairas-nuget:/root/.nuget/packages', '-w', '/src',
          '-e', 'DOTNET_CLI_TELEMETRY_OPTOUT=1', '-e', 'DOTNET_NOLOGO=1', 'mcr.microsoft.com/dotnet/sdk:10.0', 'sh', '-ec',
          f'dotnet tool restore >/dev/null && dotnet restore {project} >/dev/null && '

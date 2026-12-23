@@ -78,7 +78,7 @@ Prerequisites: Azure CLI (logged in), Docker, the repositories made public on Gi
 
 ```bash
 # 1. Infrastructure (once). Secret values are passed on the command line, never committed.
-az group create -n rg-vairas -l austriaeast --tags project=vairas purpose=diploma delete-after=2026-12-24
+az group create -n rg-vairas -l austriaeast --tags project=vairas purpose=diploma delete-after=2027-02-28
 az deployment group create -g rg-vairas -f infra/main.bicep \
    -p sshPublicKey="$(cat ~/.ssh/id_ed25519.pub)" postgresAdminPassword="<generated>" adminObjectId="$(az ad signed-in-user show --query id -o tsv)"
 az deployment sub create -l austriaeast -f infra/budget.bicep -p startDate=2026-12-01 contactEmail=<address>
@@ -135,7 +135,7 @@ az keyvault secret show --vault-name kv-vairas -n demo-accounts --query value -o
 
 ## 6. Removing every resource after the review
 
-All resources are in one resource group and carry the tag `delete-after=2026-12-24`.
+All resources are in one resource group and carry the tag `delete-after=2027-02-28`.
 
 ```bash
 bash scripts/teardown.sh

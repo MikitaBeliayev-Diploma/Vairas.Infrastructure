@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Removes every Azure resource of the Vairas diploma deployment. Run after the review period (tag delete-after=2026-12-24).
+# Removes every Azure resource of the Vairas diploma deployment. Run after the review period (tag delete-after=2027-02-28).
 # Irreversible: databases, documents and secrets are deleted and purged.
 set -euo pipefail
 RG=rg-vairas

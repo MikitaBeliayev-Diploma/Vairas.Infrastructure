@@ -28,7 +28,7 @@ param adminObjectId string
 param tags object = {
   project: 'vairas'
   purpose: 'diploma'
-  'delete-after': '2026-12-24'
+  'delete-after': '2027-02-28'
 }
 
 // ------------------------------------------------------------------ network

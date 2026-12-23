@@ -109,8 +109,11 @@ The seed registers and binds the platform operator, imports the **verified Lithu
 (`reference-data/`, with legal sources: SEAKI Art. 23, VMTA order 2B-84 as amended from 2026-11-01) and fills the
 **20 schools** of `deploy/settings.json` (Vilnius plus 19 "Vairas demo – <city>" tenants). Each school gets an
 Administrator invited by the operator, two Teachers with the Assessor permission, four Students in two groups, a
-branch, two vehicles, the published category B programme, daily practical lessons for eight working days and group
-theory lessons — 141 accounts, about 800 lessons in total. Every account verifies its e-mail address with a real
+branch, two vehicles, the published category B programme, daily practical lessons for eight working days, group
+theory lessons and an active document template for the practical journal and for the completion report. The first
+school also has a planning demonstration learner (Tomas Urbonas) with all practical lessons but three booked, so the
+schedule planner returns a feasible proposal for one window of a day. In total 142 accounts and about 800 lessons
+after the first run; every further run adds the lessons of the next eight working days. Every account verifies its e-mail address with a real
 message (plus-addresses of the system mailbox, read over IMAP). The seed is resumable (`/opt/vairas/state/seed-state.json`).
 
 The demonstration accounts are kept in Key Vault, not on disk:

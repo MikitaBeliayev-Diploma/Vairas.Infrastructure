@@ -178,7 +178,9 @@ def provision_databases(values, generated):
                      'school-management': ['runtime-grants.sql', 'review-grants.sql'], 'learning-tracking': ['canonical-roles.sql', 'reliability-grants.sql'],
                      'chat': [], 'notifications': ['runtime-grants.sql']}.get(name, ['runtime-grants.sql'])
             for filename in files:
-                file = base / 'Vairas.DocumentManagement.Persistance/Migrations/Sql/runtime-grants.sql' if name == 'document-management' else base / 'database' / filename
+                # Document Management keeps its grants next to the migrations; the project was renamed from '.Persistance'.
+                grants = next((base / n for n in ('Vairas.DocumentManagement.Persistence', 'Vairas.DocumentManagement.Persistance') if (base / n).is_dir()), base)
+                file = grants / 'Migrations/Sql/runtime-grants.sql' if name == 'document-management' else base / 'database' / filename
                 psql(db, migration, mpw, script='BEGIN;\n' + file.read_text(encoding='utf-8-sig') + '\nCOMMIT;\n')
             marker.write_text('initialized', encoding='ascii')
         else:  # re-runnable grant files after schema changes (as in stack.py)

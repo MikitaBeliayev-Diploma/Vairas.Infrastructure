@@ -86,7 +86,8 @@ def api(method, path, body=None, token=None, expected=200, key=None, tolerate=()
                 wait = int(error.headers.get('Retry-After') or 30); deploy.log(f'rate limited, waiting {wait}s'); time.sleep(wait); continue
         break
     if status not in (expected if isinstance(expected, tuple) else (expected,)):
-        try: code = json.loads(payload).get('code', '')
+        # Public routes put the kind of the refusal into code and what exactly was refused into reason.
+        try: refusal = json.loads(payload); code = refusal.get('reason') or refusal.get('code', '')
         except Exception: code = ''
         if code in tolerate: return {'skipped': code}
         raise RuntimeError(f'{method} {path}: expected {expected}, got {status}: {payload[:400]!r}')
